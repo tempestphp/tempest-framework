@@ -50,7 +50,7 @@ Note that handler method names can be anything: invokable methods, `handleCreate
 Dispatching a command can be done with the `command()` function:
 
 ```php
-use function Tempest\command;
+use function Tempest\CommandBus\command;
 
 command(new CreateUser($name));
 ```
@@ -120,7 +120,7 @@ final readonly class SendMailHandler
 Regardless of where the `#[Async]` attribute is placed, the flow remains exactly the same as if you were dispatching synchronous commands:
 
 ```php
-use function Tempest\command;
+use function Tempest\CommandBus\command;
 
 command(new SendMail(
     to: 'brendt@stitcher.io',

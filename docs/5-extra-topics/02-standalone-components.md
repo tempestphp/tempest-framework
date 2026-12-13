@@ -97,7 +97,7 @@ ld($variable);
 
 ## `tempest/view`
 
-Tempest View can be used as a standalone package. You can read about how to use it [here](/2.x/essentials/views#tempest-view-as-a-standalone-engine).
+Tempest View can be used as a standalone package. You can read about how to use it [here](../1-essentials/02-views.md#tempest-view-as-a-standalone-engine).
 
 ## `tempest/event-bus`
 
@@ -115,7 +115,7 @@ $eventBus = $container->get(\Tempest\EventBus\EventBus::class);
 $eventBus->dispatch(new MyEvent());
 
 // Or use the `event` function, which is shipped with the package
-\Tempest\event(new MyEvent());
+\Tempest\EventBus\event(new MyEvent());
 ```
 
 ## `tempest/command-bus`
@@ -134,7 +134,7 @@ $commandBus = $container->get(\Tempest\CommandBus\CommandBus::class);
 $commandBus->dispatch(new MyCommand());
 
 // Or use the `command` function, which is shipped with the package
-\Tempest\command(new MyCommand());
+\Tempest\CommandBus\command(new MyCommand());
 ```
 
 ## `tempest/mapper`

@@ -956,7 +956,7 @@ final class CreateBookTable implements MigratesDown
 
 ### Applying migrations
 
-Several [console commands](../3-console/02-building-console-commands) are provided to work with migrations. These commands apply, roll back, or erase and re-apply migrations.
+Several [console commands](./04-console-commands.md) are provided to work with migrations. These commands apply, roll back, or erase and re-apply migrations.
 
 When deploying the application to production, use `php tempest migrate:up` to apply the latest migrations.
 

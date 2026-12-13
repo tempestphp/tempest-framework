@@ -11,7 +11,7 @@ Even though the framework is designed to use as little configuration as possible
 
 ## Configuration files
 
-Files ending with `*.config.php` are recognized by Tempest's [discovery](../1-essentials/05-discovery) as configuration objects, and will be registered as [singletons](./01-container#singletons) in the container.
+Files ending with `*.config.php` are recognized by Tempest's [discovery](../1-essentials/05-discovery) as configuration objects, and will be registered as [singletons](./05-container.md#singletons) in the container.
 
 ```php app/postgres.config.php
 use Tempest\Database\Config\PostgresConfig;
@@ -86,7 +86,7 @@ final class SlackConfig
 }
 ```
 
-The next step is to register this configuration object in the container. This can be done by creating a `slack.config.php` file, which will be discovered by Tempest and registered as a [singleton](./01-container#singletons).
+The next step is to register this configuration object in the container. This can be done by creating a `slack.config.php` file, which will be discovered by Tempest and registered as a [singleton](./05-container.md#singletons).
 
 ```php app/Slack/slack.config.php
 use function Tempest\env;
