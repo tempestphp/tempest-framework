@@ -476,9 +476,33 @@ final class TimestampTest extends TestCase
     {
         $timestamp = Timestamp::fromParts(1_711_917_232, 12);
 
-        $this->assertSame('2024-03-31T20:33:52.12+00:00', $timestamp->toRfc3339());
+        $this->assertSame('2024-03-31T20:33:52.000000012+00:00', $timestamp->toRfc3339());
         $this->assertSame('2024-03-31T20:33:52+00:00', $timestamp->toRfc3339(secondsStyle: SecondsStyle::Seconds));
-        $this->assertSame('2024-03-31T20:33:52.12Z', $timestamp->toRfc3339(useZ: true));
+        $this->assertSame('2024-03-31T20:33:52.000000012Z', $timestamp->toRfc3339(useZ: true));
+    }
+
+    public static function provide_rfc3339_fraction_data(): array
+    {
+        return [
+            [0,           null,                       '2024-03-31T20:33:52+00:00'],
+            [120_000_000, null,                       '2024-03-31T20:33:52.120+00:00'],
+            [5_000_000,   null,                       '2024-03-31T20:33:52.005+00:00'],
+            [50_000,      null,                       '2024-03-31T20:33:52.000050+00:00'],
+            [12,          null,                       '2024-03-31T20:33:52.000000012+00:00'],
+            [5_000_000,   SecondsStyle::Seconds,      '2024-03-31T20:33:52+00:00'],
+            [5_000_000,   SecondsStyle::Microseconds, '2024-03-31T20:33:52.005000+00:00'],
+            [5_000_000,   SecondsStyle::Nanoseconds,  '2024-03-31T20:33:52.005000000+00:00'],
+            [0,           SecondsStyle::Milliseconds, '2024-03-31T20:33:52.000+00:00'],
+        ];
+    }
+
+    #[DataProvider('provide_rfc3339_fraction_data')]
+    #[Test]
+    public function to_rfc3339_pads_fraction(int $nanoseconds, ?SecondsStyle $secondsStyle, string $expected): void
+    {
+        $timestamp = Timestamp::fromParts(1_711_917_232, $nanoseconds);
+
+        $this->assertSame($expected, $timestamp->toRfc3339(secondsStyle: $secondsStyle));
     }
 
     #[Test]
