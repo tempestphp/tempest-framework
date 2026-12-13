@@ -86,6 +86,21 @@ function create_intl_date_formatter(
     ?Locale $locale = null,
 ): IntlDateFormatter {
     if ($pattern instanceof FormatPattern) {
+        $locale ??= match ($pattern) {
+            FormatPattern::ISO8601,
+            FormatPattern::ISO8601_WITHOUT_MICROSECONDS,
+            FormatPattern::SQL_DATE,
+            FormatPattern::SQL_DATE_TIME,
+            FormatPattern::XML_RPC,
+            FormatPattern::ISO_ORDINAL_DATE,
+            FormatPattern::JULIAN_DAY,
+            FormatPattern::RFC3339,
+            FormatPattern::RFC3339_WITHOUT_MICROSECONDS,
+            FormatPattern::LOG_TIMESTAMP,
+                => Locale::ENGLISH_UNITED_STATES,
+            default => null,
+        };
+
         $pattern = $pattern->value;
     }
 
