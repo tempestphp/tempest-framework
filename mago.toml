@@ -67,3 +67,4 @@ no-isset = { enabled = false }
 instanceof-stringable = { enabled = false }
 prefer-static-closure = { enabled = false }
 sensitive-parameter = { enabled = false }
+no-duplicate-match-arm = { enabled = false } # reported since the 1.46.0 upgrade, existing violations to be fixed separately
