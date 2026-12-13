@@ -10,7 +10,8 @@
         "tempest/event-bus": "3.x-dev"
     },
     "require-dev": {
-        "predis/predis": "^3.0.0"
+        "predis/predis": "^3.0.0",
+        "psr/http-message": "^1.1|^2.0"
     },
     "autoload": {
         "psr-4": {

@@ -6,7 +6,7 @@
     "require": {
         "php": "^8.5",
         "psr/http-client": "^1.0.0",
-        "psr/http-message": "^1.0|^2.0",
+        "psr/http-message": "^1.1|^2.0",
         "tempest/container": "3.x-dev",
         "tempest/http": "3.x-dev",
         "psr-discovery/http-client-implementations": "^1.4",
