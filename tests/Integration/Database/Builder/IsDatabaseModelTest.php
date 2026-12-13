@@ -32,6 +32,8 @@ use Tempest\Database\QueryStatements\RawStatement;
 use Tempest\Database\QueryStatements\TextStatement;
 use Tempest\Database\Table;
 use Tempest\DateTime\DateTime;
+use Tempest\Intl\IntlConfig;
+use Tempest\Intl\Locale;
 use Tempest\Mapper\Caster;
 use Tempest\Mapper\Exceptions\ValueCouldNotBeSerialized;
 use Tempest\Mapper\Serializer;
@@ -1688,6 +1690,26 @@ final class IsDatabaseModelTest extends FrameworkIntegrationTestCase
 
         $this->assertSame('baz', $clone->bar);
         $this->assertEquals($foo->id, $clone->id);
+    }
+
+    #[Test]
+    public function date_time_properties_round_trip_under_a_non_latin_locale(): void
+    {
+        $this->container->config(new IntlConfig(currentLocale: Locale::ARABIC_EGYPT, fallbackLocale: Locale::ENGLISH_UNITED_STATES));
+
+        $this->database->migrate(CreateMigrationsTable::class, CreateDateTimeModelTable::class);
+
+        query(DateTimeModel::class)
+            ->insert(
+                phpDateTime: new NativeDateTime('2024-02-04 13:00:00'),
+                tempestDateTime: DateTime::parse('2024-02-04 13:00:00'),
+            )
+            ->execute();
+
+        $model = query(DateTimeModel::class)->select()->first();
+
+        $this->assertSame('2024-02-04 13:00:00', $model->phpDateTime->format('Y-m-d H:i:s'));
+        $this->assertSame('2024-02-04 13:00:00', $model->tempestDateTime->format('yyyy-MM-dd HH:mm:ss', locale: Locale::ENGLISH_UNITED_STATES));
     }
 }
 

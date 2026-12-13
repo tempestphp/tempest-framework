@@ -17,11 +17,13 @@ use Tempest\DateTime\Exception\UnexpectedValueException;
 use Tempest\DateTime\FormatPattern;
 use Tempest\DateTime\Meridiem;
 use Tempest\DateTime\Month;
+use Tempest\DateTime\Timestamp;
 use Tempest\DateTime\TimeStyle;
 use Tempest\DateTime\Timezone;
 use Tempest\DateTime\Weekday;
 use Tempest\Intl\Locale;
 
+use function locale_set_default;
 use function Tempest\DateTime\create_intl_date_formatter;
 use function time;
 
@@ -591,6 +593,20 @@ final class DateTimeTest extends TestCase
         $datetime = DateTime::fromParts(Timezone::UTC, 2024, Month::FEBRUARY, 4, 14, 0, 0, 0);
 
         $this->assertSame('2024-02-04T14:00:00+00:00', $datetime->toRfc3339());
+    }
+
+    #[TestWith(['ar_EG'])]
+    #[TestWith(['fa_IR'])]
+    #[TestWith(['bn_BD'])]
+    #[Test]
+    public function to_rfc3339_ignores_the_default_locale(string $locale): void
+    {
+        locale_set_default($locale);
+
+        $timestamp = Timestamp::fromParts(1_707_051_600);
+
+        $this->assertSame('2024-02-04T13:00:00+00:00', $timestamp->toRfc3339());
+        $this->assertSame('2024-02-04T14:00:00+01:00', DateTime::fromTimestamp($timestamp, Timezone::EUROPE_PARIS)->toRfc3339());
     }
 
     #[Test]
