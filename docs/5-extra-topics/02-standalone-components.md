@@ -97,7 +97,7 @@ ld($variable);
 
 ## `tempest/view`
 
-Tempest View can be used as a standalone package. You can read about how to use it [here](/2.x/essentials/views#tempest-view-as-a-standalone-engine).
+Tempest View can be used as a standalone package. You can read about how to use it [here](../1-essentials/02-views.md#tempest-view-as-a-standalone-engine).
 
 ## `tempest/event-bus`
 

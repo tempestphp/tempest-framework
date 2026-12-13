@@ -883,7 +883,7 @@ Iconify has a large collection of icon sets, which you may browse using the [Ic√
 
 ### `x-vite-tags`
 
-Tempest has built-in support for [Vite](https://vite.dev/), the most popular front-end development server and build tool. You may read more about [asset bundling](../2-features/05-asset-bundling.md) in the dedicated documentation.
+Tempest has built-in support for [Vite](https://vite.dev/), the most popular front-end development server and build tool. You may read more about [asset bundling](../2-features/02-asset-bundling.md) in the dedicated documentation.
 
 This component simply injects registered entrypoints where it is called.
 
@@ -1041,7 +1041,7 @@ View files can live in any directory that is discoverable by Tempest. That means
 
 Don't forget to run `composer up` after making changes to your composer.json file.
 
-Note that view files themselves don't need a namespace; this namespace is only here to tell Tempest that `views/` is a directory it should scan. If you want to add a class in the `Views` namespace (like, for example, a [custom view object](/2.x/essentials/views#using-dedicated-view-objects)), then that is possible as well.
+Note that view files themselves don't need a namespace; this namespace is only here to tell Tempest that `views/` is a directory it should scan. If you want to add a class in the `Views` namespace (like, for example, a [custom view object](#using-dedicated-view-objects)), then that is possible as well.
 
 ## Using other engines
 

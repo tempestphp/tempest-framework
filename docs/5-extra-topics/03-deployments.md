@@ -78,7 +78,7 @@ PHP_EXECUTABLE_PATH=/usr/bin/php8.4
 # …
 ```
 
-Next, make sure that the `.tempest` directory is writable by the web server, this is the cache directory used by Tempest. Finally, [enable the scheduler](/2.x/features/scheduling#using-the-scheduler).
+Next, make sure that the `.tempest` directory is writable by the web server, this is the cache directory used by Tempest. Finally, [enable the scheduler](../2-features/11-scheduling.md#using-the-scheduler).
 
 ## In closing
 
