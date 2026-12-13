@@ -67,6 +67,7 @@ function format_rfc3339(Timestamp $timestamp, ?SecondsStyle $secondsStyle = null
     $formatter = namespace\create_intl_date_formatter(
         pattern: $pattern,
         timezone: $timezone,
+        locale: Locale::ENGLISH_UNITED_STATES,
     );
 
     $rfcString = $formatter->format($seconds);
