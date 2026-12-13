@@ -56,7 +56,7 @@ final readonly class AircraftService
 }
 ```
 
-Alternatively, Tempest also provides the `\Tempest\event()` function. It accepts the same arguments as the {`Tempest\EventBus\EventBus`}'s `dispatch()` method, but uses [service location](../1-essentials/01-container#injected-properties) under the hood to access the event bus.
+Alternatively, Tempest also provides the `\Tempest\EventBus\event()` function. It accepts the same arguments as the {`Tempest\EventBus\EventBus`}'s `dispatch()` method, but uses [service location](../1-essentials/01-container#injected-properties) under the hood to access the event bus.
 
 ## Handling events
 

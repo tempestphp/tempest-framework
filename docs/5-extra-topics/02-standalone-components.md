@@ -115,7 +115,7 @@ $eventBus = $container->get(\Tempest\EventBus\EventBus::class);
 $eventBus->dispatch(new MyEvent());
 
 // Or use the `event` function, which is shipped with the package
-\Tempest\event(new MyEvent());
+\Tempest\EventBus\event(new MyEvent());
 ```
 
 ## `tempest/command-bus`
@@ -134,7 +134,7 @@ $commandBus = $container->get(\Tempest\CommandBus\CommandBus::class);
 $commandBus->dispatch(new MyCommand());
 
 // Or use the `command` function, which is shipped with the package
-\Tempest\command(new MyCommand());
+\Tempest\CommandBus\command(new MyCommand());
 ```
 
 ## `tempest/mapper`

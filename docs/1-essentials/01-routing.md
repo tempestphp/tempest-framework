@@ -799,7 +799,7 @@ For simpler use cases or debugging purposes, scalar values and arrays can also b
 
 ### View responses
 
-Returning a view is a shorthand for returning a successful response with that view. The {b`Tempest\view()`} function can be used directly to construct a view.
+Returning a view is a shorthand for returning a successful response with that view. The `Tempest\View\view()` function can be used directly to construct a view.
 
 ```php app/Aircraft/AircraftController.php
 use Tempest\Router\Get;
@@ -1133,7 +1133,7 @@ use Tempest\Http\Request;
 use Tempest\Http\Response;
 
 use function Tempest\defer;
-use function Tempest\event;
+use function Tempest\EventBus\event;
 
 final readonly class TrackVisitMiddleware implements HttpMiddleware
 {
