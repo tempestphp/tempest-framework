@@ -53,7 +53,7 @@ function format_rfc3339(Timestamp $timestamp, ?SecondsStyle $secondsStyle = null
     $nanoseconds = $timestamp->getNanoseconds();
 
     // Intl formatter cannot handle nanoseconds and microseconds, do it manually instead.
-    $fraction = substr((string) $nanoseconds, 0, $secondsStyle->value);
+    $fraction = substr(str_pad((string) $nanoseconds, 9, '0', STR_PAD_LEFT), 0, $secondsStyle->value);
 
     if ($fraction !== '') {
         $fraction = '.' . $fraction;
