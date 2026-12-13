@@ -32,7 +32,7 @@ If you have a dedicated development environment, you may then access your applic
 Optionally, you may install a basic front-end scaffolding that includes [Vite](https://vite.dev/) and [Tailwind CSS](https://tailwindcss.com/). To do so, run the Vite installer and follow through the wizard:
 
 ```sh
-{:hl-keyword:php:} tempest install vite --tailwind
+{:hl-keyword:php:} tempest install vite --tailwindcss
 ```
 
 The assets created by this wizard, `main.entrypoint.ts` and `main.entrypoint.css`, are automatically discovered by Tempest. You can serve them using the [`<x-vite-tags />`](../1-essentials/03-views#x-vite-tags) component in your templates.
