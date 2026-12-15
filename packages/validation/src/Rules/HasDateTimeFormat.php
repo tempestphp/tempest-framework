@@ -45,6 +45,10 @@ final readonly class HasDateTimeFormat implements Rule, HasTranslationVariables
 
     private function validateNativeFormat(string $value): bool
     {
+        if ($this->format instanceof FormatPattern) {
+            return false;
+        }
+
         if (! ($date = NativeDateTimeImmutable::createFromFormat($this->format, $value))) {
             return false;
         }

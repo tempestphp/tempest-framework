@@ -6,6 +6,7 @@ namespace Tempest\Validation\Tests\Rules;
 
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Tempest\DateTime\FormatPattern;
 use Tempest\Validation\Rules\HasDateTimeFormat;
 
 /**
@@ -48,5 +49,17 @@ final class HasDateTimeFormatTest extends TestCase
         $this->assertFalse($rule->isValid('this is not a date'));
         $this->assertTrue($rule->isValid('2024-02-19 00:00:00'));
         $this->assertFalse($rule->isValid('2024-02-19'));
+    }
+
+    #[Test]
+    public function datetime_format_pattern(): void
+    {
+        $rule = new HasDateTimeFormat(FormatPattern::SQL_DATE);
+
+        $this->assertTrue($rule->isValid('2024-02-19'));
+        $this->assertFalse($rule->isValid(''));
+        $this->assertFalse($rule->isValid('this is not a date'));
+        $this->assertFalse($rule->isValid('2024-13-45'));
+        $this->assertFalse($rule->isValid('19/02/2024'));
     }
 }
