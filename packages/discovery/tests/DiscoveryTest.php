@@ -5,8 +5,12 @@ namespace Tempest\Discovery\Tests;
 use DI\Container;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Cache\Adapter\ArrayAdapter;
+use Symfony\Component\Cache\Adapter\TraceableAdapter;
 use Tempest\Container\GenericContainer;
 use Tempest\Discovery\BootDiscovery;
+use Tempest\Discovery\DiscoveryCache;
+use Tempest\Discovery\DiscoveryCacheStrategy;
 use Tempest\Discovery\DiscoveryConfig;
 use Tempest\Discovery\DiscoveryLocation;
 use Tempest\Discovery\Tests\Fixtures\ContainerWithoutAutowiring;
@@ -111,5 +115,36 @@ final class DiscoveryTest extends TestCase
 
         $this->assertNotNull(MyDiscoveryClass::$discoveredItem);
         $this->assertSame('check', MyDiscoveryClass::$discoveredItem->name);
+    }
+
+    #[Test]
+    public function cached_locations_are_restored_once(): void
+    {
+        $location = new DiscoveryLocation(
+            namespace: 'Tempest\Discovery\Tests\Fixtures',
+            path: __DIR__ . '/Fixtures',
+        );
+
+        $pool = new TraceableAdapter(new ArrayAdapter());
+        $cache = new DiscoveryCache(DiscoveryCacheStrategy::FULL, $pool);
+
+        $cache->store(
+            $location,
+            new BootDiscovery(
+                container: new GenericContainer(),
+                config: new DiscoveryConfig(locations: [$location]),
+            )->build(),
+        );
+
+        $pool->clearCalls();
+
+        (new BootDiscovery(
+            container: new GenericContainer(),
+            config: new DiscoveryConfig(locations: [$location]),
+            cache: $cache,
+        ))();
+
+        $this->assertCount(1, $pool->getCalls());
+        $this->assertSame('check', MyDiscoveryClass::$discoveredItem?->name);
     }
 }

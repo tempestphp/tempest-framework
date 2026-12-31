@@ -53,6 +53,7 @@ final class BootDiscovery
     public function build(?array $discoveryClasses = null, ?array $discoveryLocations = null): array
     {
         $discoveryLocations ??= $this->config->locations;
+        $cachedLocations = $this->restoreCachedLocations($discoveryLocations);
 
         if ($discoveryClasses === null) {
             // DiscoveryDiscovery needs to be applied before we can build all other discoveries
@@ -60,7 +61,7 @@ final class BootDiscovery
             $discoveryDiscovery->setItems(new DiscoveryItems());
 
             // The first pass over all directories to find all discovery classes
-            $this->discover([$discoveryDiscovery], $discoveryLocations);
+            $this->discover([$discoveryDiscovery], $discoveryLocations, $cachedLocations);
 
             // Manually apply DiscoveryDiscovery
             $this->applyDiscovery($discoveryDiscovery);
@@ -72,7 +73,7 @@ final class BootDiscovery
             );
 
             // The second pass over all directories to apply all other discovery classes
-            $this->discover($discoveries, $discoveryLocations);
+            $this->discover($discoveries, $discoveryLocations, $cachedLocations);
 
             return [$discoveryDiscovery, ...$discoveries];
         }
@@ -82,7 +83,7 @@ final class BootDiscovery
             $this->resolveDiscovery(...),
             $discoveryClasses,
         );
-        $this->discover($discoveries, $discoveryLocations);
+        $this->discover($discoveries, $discoveryLocations, $cachedLocations);
         return $discoveries;
     }
 
@@ -90,11 +91,12 @@ final class BootDiscovery
      * Build a list of discovery classes within all registered discovery locations
      * @param Discovery[] $discoveries
      * @param DiscoveryLocation[] $discoveryLocations
+     * @param array<string, array|null> $cachedLocations
      */
-    private function discover(array $discoveries, array $discoveryLocations): void
+    private function discover(array $discoveries, array $discoveryLocations, array $cachedLocations): void
     {
         foreach ($discoveryLocations as $location) {
-            if ($this->restoreFromCache($discoveries, $location)) {
+            if ($this->restoreFromCache($discoveries, $location, $cachedLocations[$location->key] ?? null)) {
                 continue;
             }
 
@@ -102,14 +104,28 @@ final class BootDiscovery
         }
     }
 
-    private function restoreFromCache(array $discoveries, DiscoveryLocation $location): bool
+    /**
+     * Load the cache of every cached location, keyed by location
+     * @param DiscoveryLocation[] $discoveryLocations
+     * @return array<string, array|null>
+     */
+    private function restoreCachedLocations(array $discoveryLocations): array
     {
-        if (! $this->isLocationCached($location)) {
-            return false;
+        $cachedLocations = [];
+
+        foreach ($discoveryLocations as $location) {
+            if (! $this->isLocationCached($location)) {
+                continue;
+            }
+
+            $cachedLocations[$location->key] = $this->cache->restore($location);
         }
 
-        $cachedForLocation = $this->cache->restore($location);
+        return $cachedLocations;
+    }
 
+    private function restoreFromCache(array $discoveries, DiscoveryLocation $location, ?array $cachedForLocation): bool
+    {
         if (! $this->isCachedLocationUsable($discoveries, $cachedForLocation)) {
             return false;
         }
