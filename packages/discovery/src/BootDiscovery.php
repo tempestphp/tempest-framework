@@ -22,6 +22,9 @@ final class BootDiscovery
 
     private array $shouldSkipForClass = [];
 
+    /** @var array<string, array|null> */
+    private array $restoredLocations = [];
+
     public function __construct(
         private readonly ContainerInterface $container,
         private readonly DiscoveryConfig $config,
@@ -108,7 +111,9 @@ final class BootDiscovery
             return false;
         }
 
-        $cachedForLocation = $this->cache->restore($location);
+        // Every location is visited twice while building, but its cache only has to be loaded once
+        $this->restoredLocations[$location->key] ??= $this->cache->restore($location);
+        $cachedForLocation = $this->restoredLocations[$location->key];
 
         if (! $this->isCachedLocationUsable($discoveries, $cachedForLocation)) {
             return false;
